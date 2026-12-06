@@ -1,0 +1,3 @@
+# Core ThreatGraph runs on the Python standard library only.
+# The Relate backend (persistent .rl store + Cypher) needs:
+relate-db==1.5.0

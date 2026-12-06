@@ -1,0 +1,265 @@
+{
+  "edges": [
+    {
+      "dst": "vpn-gw",
+      "props": {
+        "via": "https"
+      },
+      "src": "internet",
+      "type": "REACHES"
+    },
+    {
+      "dst": "web-portal",
+      "props": {
+        "via": "https"
+      },
+      "src": "internet",
+      "type": "REACHES"
+    },
+    {
+      "dst": "vuln-vpn-rce",
+      "props": {},
+      "src": "vpn-gw",
+      "type": "HAS_VULN"
+    },
+    {
+      "dst": "workstation",
+      "props": {
+        "via": "vpn tunnel"
+      },
+      "src": "vuln-vpn-rce",
+      "type": "REACHES"
+    },
+    {
+      "dst": "vuln-portal-sqli",
+      "props": {},
+      "src": "web-portal",
+      "type": "HAS_VULN"
+    },
+    {
+      "dst": "app-server",
+      "props": {
+        "via": "sqli"
+      },
+      "src": "vuln-portal-sqli",
+      "type": "REACHES"
+    },
+    {
+      "dst": "student-db",
+      "props": {
+        "via": "jdbc"
+      },
+      "src": "app-server",
+      "type": "REACHES"
+    },
+    {
+      "dst": "workstation",
+      "props": {
+        "via": "macro"
+      },
+      "src": "phish-inbox",
+      "type": "REACHES"
+    },
+    {
+      "dst": "id-staff",
+      "props": {},
+      "src": "workstation",
+      "type": "AUTHENTICATES_TO"
+    },
+    {
+      "dst": "file-server",
+      "props": {
+        "via": "smb"
+      },
+      "src": "id-staff",
+      "type": "REACHES"
+    },
+    {
+      "dst": "vuln-smb-relay",
+      "props": {},
+      "src": "file-server",
+      "type": "HAS_VULN"
+    },
+    {
+      "dst": "id-admin",
+      "props": {},
+      "src": "vuln-smb-relay",
+      "type": "AUTHENTICATES_TO"
+    },
+    {
+      "dst": "student-db",
+      "props": {
+        "via": "admin"
+      },
+      "src": "id-admin",
+      "type": "REACHES"
+    },
+    {
+      "dst": "backup-server",
+      "props": {
+        "via": "admin"
+      },
+      "src": "id-admin",
+      "type": "REACHES"
+    },
+    {
+      "dst": "vuln-weak-backup",
+      "props": {},
+      "src": "backup-server",
+      "type": "HAS_VULN"
+    },
+    {
+      "dst": "id-svc-backup",
+      "props": {},
+      "src": "vuln-weak-backup",
+      "type": "AUTHENTICATES_TO"
+    },
+    {
+      "dst": "student-db",
+      "props": {
+        "via": "restore"
+      },
+      "src": "id-svc-backup",
+      "type": "REACHES"
+    },
+    {
+      "dst": "print-server",
+      "props": {
+        "via": "ipp"
+      },
+      "src": "workstation",
+      "type": "REACHES"
+    },
+    {
+      "dst": "student-db",
+      "props": {
+        "via": "nightly export"
+      },
+      "src": "file-server",
+      "type": "STORES"
+    }
+  ],
+  "nodes": {
+    "app-server": {
+      "label": "Asset",
+      "props": {
+        "kind": "server",
+        "name": "Portal app server"
+      }
+    },
+    "backup-server": {
+      "label": "Asset",
+      "props": {
+        "kind": "server",
+        "name": "Backup server"
+      }
+    },
+    "file-server": {
+      "label": "Asset",
+      "props": {
+        "kind": "server",
+        "name": "File server"
+      }
+    },
+    "id-admin": {
+      "label": "Identity",
+      "props": {
+        "name": "Domain admin"
+      }
+    },
+    "id-staff": {
+      "label": "Identity",
+      "props": {
+        "name": "Staff account"
+      }
+    },
+    "id-svc-backup": {
+      "label": "Identity",
+      "props": {
+        "name": "Backup service account"
+      }
+    },
+    "internet": {
+      "label": "Asset",
+      "props": {
+        "exposed": true,
+        "kind": "entry",
+        "name": "Internet"
+      }
+    },
+    "phish-inbox": {
+      "label": "Asset",
+      "props": {
+        "exposed": true,
+        "kind": "entry",
+        "name": "Staff inbox"
+      }
+    },
+    "print-server": {
+      "label": "Asset",
+      "props": {
+        "kind": "server",
+        "name": "Print server"
+      }
+    },
+    "student-db": {
+      "label": "Asset",
+      "props": {
+        "crown_jewel": true,
+        "kind": "database",
+        "name": "Student records DB"
+      }
+    },
+    "vpn-gw": {
+      "label": "Asset",
+      "props": {
+        "exposed": true,
+        "kind": "network",
+        "name": "VPN gateway"
+      }
+    },
+    "vuln-portal-sqli": {
+      "label": "Vulnerability",
+      "props": {
+        "severity": 8.6,
+        "title": "Portal SQL injection (synthetic)"
+      }
+    },
+    "vuln-smb-relay": {
+      "label": "Vulnerability",
+      "props": {
+        "severity": 7.5,
+        "title": "SMB relay on file server (synthetic)"
+      }
+    },
+    "vuln-vpn-rce": {
+      "label": "Vulnerability",
+      "props": {
+        "severity": 9.8,
+        "title": "Unpatched VPN gateway RCE (synthetic)"
+      }
+    },
+    "vuln-weak-backup": {
+      "label": "Vulnerability",
+      "props": {
+        "severity": 6.1,
+        "title": "Weak backup credentials (synthetic)"
+      }
+    },
+    "web-portal": {
+      "label": "Asset",
+      "props": {
+        "exposed": true,
+        "kind": "web",
+        "name": "Student portal"
+      }
+    },
+    "workstation": {
+      "label": "Asset",
+      "props": {
+        "kind": "endpoint",
+        "name": "Staff workstation"
+      }
+    }
+  }
+}
